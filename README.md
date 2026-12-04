@@ -10,6 +10,10 @@
   <strong>One binary. Battle-tested. Agents that actually work for you.</strong>
 </p>
 
+<p>
+  This is a new addition!
+</p>
+
 <p align="center">
   <a href="https://openfang.sh/docs">Documentation</a> &bull;
   <a href="https://openfang.sh/docs/getting-started">Quick Start</a> &bull;
