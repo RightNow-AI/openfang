@@ -20,7 +20,7 @@ decay_rate = 0.05                         # Memory confidence decay rate
 # sqlite_path = "~/.openfang/data/openfang.db"   # Optional: custom DB path
 
 [network]
-listen_addr = "127.0.0.1:4200"           # OFP listen address
+listen_addresses = ["/ip4/0.0.0.0/tcp/0"]  # OFP (libp2p) listen multiaddresses
 # shared_secret = ""                      # Required for P2P authentication
 
 # Session compaction (LLM-based context management)
@@ -33,15 +33,15 @@ listen_addr = "127.0.0.1:4200"           # OFP listen address
 # usage_footer = "Full"                   # "Off", "Tokens", "Cost", or "Full"
 
 # Channel adapters (configure tokens via environment variables)
-# [telegram]
+# [channels.telegram]
 # bot_token_env = "TELEGRAM_BOT_TOKEN"
 # allowed_users = []                      # Empty = allow all
 
-# [discord]
+# [channels.discord]
 # bot_token_env = "DISCORD_BOT_TOKEN"
-# guild_ids = []                          # Empty = all guilds
+# allowed_guilds = []                     # Empty = all guilds
 
-# [slack]
+# [channels.slack]
 # bot_token_env = "SLACK_BOT_TOKEN"
 # app_token_env = "SLACK_APP_TOKEN"
 
