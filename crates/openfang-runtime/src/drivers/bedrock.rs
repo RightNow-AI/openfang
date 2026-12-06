@@ -639,6 +639,18 @@ fn validate_bedrock_tool_pairing(messages: &mut Vec<BedrockMessage>) {
     }
 }
 
+/// Parse a Converse API response body. On failure, the error includes at
+/// most 200 bytes of the body, cut at a UTF-8 character boundary.
+fn parse_converse_response(body_text: &str) -> Result<ConverseResponse, LlmError> {
+    serde_json::from_str(body_text).map_err(|e| {
+        LlmError::Parse(format!(
+            "{}: {}",
+            e,
+            crate::str_utils::safe_truncate_str(body_text, 200)
+        ))
+    })
+}
+
 fn convert_response(resp: ConverseResponse) -> Result<CompletionResponse, LlmError> {
     let mut content = Vec::new();
     let mut tool_calls = Vec::new();
@@ -760,10 +772,7 @@ impl LlmDriver for BedrockDriver {
                 .text()
                 .await
                 .map_err(|e| LlmError::Http(e.to_string()))?;
-            let converse_response: ConverseResponse =
-                serde_json::from_str(&body_text).map_err(|e| {
-                    LlmError::Parse(format!("{}: {}", e, &body_text[..body_text.len().min(200)]))
-                })?;
+            let converse_response = parse_converse_response(&body_text)?;
 
             return convert_response(converse_response);
         }
@@ -867,6 +876,16 @@ mod tests {
     }
 
     // ── Response conversion ────────────────────────────────────────────────────
+
+    #[test]
+    fn test_parse_converse_response_error_preview_multibyte() {
+        // Byte 200 falls inside the 3-byte '日' (bytes 199..202).
+        let body = format!("{}日本語", "x".repeat(199));
+        match parse_converse_response(&body) {
+            Err(LlmError::Parse(msg)) => assert!(msg.ends_with(&"x".repeat(199))),
+            other => panic!("expected LlmError::Parse, got {other:?}"),
+        }
+    }
 
     #[test]
     fn test_convert_response_text() {
