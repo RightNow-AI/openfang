@@ -224,9 +224,8 @@ Common issues:
 **Fix**: Change the port in config or kill the existing process:
 ```bash
 # Change API port
-# In config.toml:
-# [api]
-# listen_addr = "127.0.0.1:3001"
+# In config.toml, at the top level (before any [section] header):
+# api_listen = "127.0.0.1:3001"
 
 # Or find and kill the process using the port
 # Linux/macOS:

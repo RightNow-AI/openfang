@@ -157,7 +157,7 @@ api_key_env = "GROQ_API_KEY"           # Env var holding the API key
 decay_rate = 0.05                      # Memory confidence decay rate
 
 [network]
-listen_addr = "127.0.0.1:4200"        # OFP listen address
+listen_addresses = ["/ip4/0.0.0.0/tcp/0"]  # OFP (libp2p) listen multiaddresses
 ```
 
 ### Verify Your Setup
