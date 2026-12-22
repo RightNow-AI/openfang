@@ -94,7 +94,7 @@ model = "gemini-2.0-flash"
 decay_rate = 0.05
 
 [network]
-listen_addr = "127.0.0.1:4200"
+listen_addresses = ["/ip4/0.0.0.0/tcp/0"]
 ```
 
 ## Environment Variables
