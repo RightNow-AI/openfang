@@ -180,7 +180,7 @@ group_policy = "mention_only"
 rate_limit_per_user = 10
 threading = true
 output_format = "telegram_html"
-usage_footer = "compact"
+usage_footer = "tokens"
 ```
 
 ### Override Fields

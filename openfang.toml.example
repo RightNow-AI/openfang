@@ -30,7 +30,7 @@ listen_addr = "127.0.0.1:4200"           # OFP listen address
 # max_summary_tokens = 1024               # Max tokens for LLM summary
 
 # Usage tracking display
-# usage_footer = "Full"                   # "Off", "Tokens", "Cost", or "Full"
+# usage_footer = "full"                   # "off", "tokens", "cost", or "full"
 
 # Channel adapters (configure tokens via environment variables)
 # [telegram]
