@@ -881,7 +881,7 @@ impl LlmDriver for GeminiDriver {
                         Err(e) => {
                             debug!(
                                 error = %e,
-                                data_preview = &data[..data.len().min(200)],
+                                data_preview = crate::str_utils::safe_truncate_str(data, 200),
                                 "Failed to parse Gemini SSE data line"
                             );
                             continue;
