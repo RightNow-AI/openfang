@@ -25,6 +25,8 @@
   <a href="https://www.buymeacoffee.com/openfang" target="_blank"><img src="https://img.shields.io/badge/Buy%20Me%20a%20Coffee-FFDD00?style=flat-square&logo=buy-me-a-coffee&logoColor=black" alt="Buy Me A Coffee" /></a>
 </p>
 
+RightNow AI, the team behind OpenFang, now offers [model optimization as a service](https://www.rightnowai.co/optimizations): name your model and your GPU, and get optimized kernels to run on your own hardware.
+
 ---
 
 > **v0.5.10 (April 2026)**
